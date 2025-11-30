@@ -89,6 +89,9 @@ noremap s <nop>
 " fast execute
 noremap X :!
 
+" in terminal mode
+tnoremap <Esc> <C-\><C-n>
+
 call plug#begin('$XDG_CONFIG_HOME/nvim/plugged')
 " Status bar
 Plug 'vim-airline/vim-airline'
@@ -96,6 +99,7 @@ Plug 'vim-airline/vim-airline-themes'
 " Colour scheme
 Plug 'ajmwagar/vim-deus'
 Plug 'nordtheme/vim'
+Plug 'ayu-theme/ayu-vim'
 " Rainbow Colour Parentheses
 Plug 'frazrepo/vim-rainbow'
 " THE COC.NVIM
@@ -108,6 +112,11 @@ Plug 'kaarmu/typst.vim'
 Plug 'sirver/ultisnips'
 " Tex Conceal
 Plug 'KeitaNakamura/tex-conceal.vim'
+" fzf
+Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
+Plug 'junegunn/fzf.vim'
+" Copilot
+" Plug 'github/copilot.vim'
 
 call plug#end()
 
@@ -118,7 +127,7 @@ set termguicolors
 let &t_8f = "\<Esc>[38;2;%lu;%lu;%lum"
 let &t_8b = "\<Esc>[48;2;%lu;%lu;%lum"
 
-colorscheme nord
+colorscheme ayu
 " colorscheme deus
 " let g:deus_termcolors=256
 
@@ -197,4 +206,5 @@ let g:UltiSnipsSnippetDirectories = [$HOME.'/.config/nvim/ultisnips']
 set conceallevel=1
 let g:tex_conceal='abdmg'
 hi Conceal ctermbg=none
+
 

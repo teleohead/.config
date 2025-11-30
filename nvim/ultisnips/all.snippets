@@ -71,7 +71,7 @@ snippet '([A-Za-z])_(\d\d)' "auto subscript2" wr
 `!p snip.rv = match.group(1)`_{`!p snip.rv = match.group(2)`}
 endsnippet
 
-snippet sr "^2" i
+snippet sq "^2" i
 ^2
 endsnippet
 
@@ -96,13 +96,25 @@ snippet // "Fraction" i
 \\frac{$1}{$2}$0
 endsnippet
 
-# Bold and emph
-snippet bold "Bold" w
+# Bold, emph, and tt
+snippet bf "Bold" w
 \textbf{$0}
 endsnippet
 
 snippet emph "Emph" w
 \emph{$0}
+endsnippet
+
+snippet tt "Code" w
+\texttt{$0}
+endsnippet
+
+snippet vbf "Bold code" w
+\textbf{\texttt{$0}}
+endsnippet
+
+snippet sqrt "Square Root" w
+\sqrt{$0}
 endsnippet
 
 snippet it "Bullet" w
@@ -181,4 +193,8 @@ endsnippet
 
 snippet timestamp "Timestamp"
 \emph{Timestamp - `date +%F`}
+endsnippet
+
+snippet verb "Inline Verbatim" w
+\verb|$0|
 endsnippet
